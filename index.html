@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RE-LOVE Thrift Shop | Bharata Mata College (Autonomous), Thrikkakara</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        plum: {
+                            DEFAULT: '#5B1F69',
+                            light: '#7A2E8C',
+                            dark: '#3F1349',
+                            50: '#FBF5FC',
+                            100: '#F4E5F7'
+                        },
+                        olive: {
+                            DEFAULT: '#7CA82B',
+                            light: '#95C43D',
+                            dark: '#5E821D',
+                            50: '#F4F9EB',
+                            100: '#E5F2CE'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF8F3',
+                            dark: '#F1ECE1',
+                            card: '#FFFFFF'
+                        },
+                        navy: {
+                            DEFAULT: '#1A2B4C',
+                            light: '#29406E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F3;
+            color: #1A2B4C;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .pattern-dots {
+            background-image: radial-gradient(#7CA82B 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1ECE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7CA82B;
+            border-radius: 9999px;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.15); }
+        }
+        .live-dot {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-olive selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Institutional & Initiative Ribbon -->
+    <div class="bg-navy text-white text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-olive live-dot"></span>
+                <span class="font-semibold tracking-wide text-olive-light uppercase">Live Stall Inventory</span>
+                <span class="hidden sm:inline text-white/70">|</span>
+                <span class="hidden sm:inline text-white/90">An Initiative by the District Collector, Ernakulam &amp; KSWDC</span>
+            </div>
+           <!-- <div class="flex items-center gap-3 text-white/85 font-medium">
+                <span>16 Dec 2026 • 9:00 AM</span>
+                <span>•</span>
+                <span class="text-amber-300 font-semibold">Under the Ritu Tree</span>
+            </div>-->
+        </div>
+    </div>
+
+    <!-- Main Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-plum/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <div class="flex flex-wrap items-center gap-1 sm:gap-3 min-w-0">
+                <img src="assets/bmclogo.png" alt="Bharata Mata College Logo" class="h-14 w-32 sm:h-20 sm:w-56 object-contain rounded-lg shadow-sm shrink-0">
+                <img src="assets/wcelllogo.png" alt="KSWDC Logo" class="h-14 w-14 sm:h-20 sm:w-20 object-contain rounded-lg shadow-sm shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <img src="assets/relovelogo.png" alt="RE-LOVE Logo" class="h-14 w-24 sm:h-20 sm:w-40 object-contain rounded-lg shadow-sm shrink-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider bg-olive/15 text-olive-dark px-2 py-0.5 rounded-full">Thrift Shop</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-navy/75 font-medium leading-tight">
+                       <b><i> Bharata Mata College (Autonomous), Thrikkakara
+                    </i></b></p>
+                </div>
+            </div>
+
+            <!-- Navigation Links & Volunteer Desk Mode Switch -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#rate-matrix" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-navy/80 hover:text-plum px-3 py-2 rounded-xl hover:bg-plum/5 transition">
+                    <i data-lucide="table-2" class="w-4 h-4"></i> Rate Chart
+                </a>
+                <a href="#inventory-grid" class="hidden md:inline-flex items-center gap-1.5 text-sm font-semibold text-navy/80 hover:text-plum px-3 py-2 rounded-xl hover:bg-plum/5 transition">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Live Stock
+                </a>
+
+                <!-- Volunteer / Stall Desk Mode Toggle Button -->
+                <button id="volunteer-mode-btn" onclick="toggleVolunteerModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm border border-plum/20 bg-white text-plum hover:bg-plum hover:text-white cursor-pointer">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span id="volunteer-btn-label">Volunteer Desk Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Hero & Inauguration Event Banner -->
+        <section class="relative overflow-hidden border-b border-plum/10 bg-gradient-to-br from-cream via-cream to-olive-50/70 pt-6 pb-10 sm:pt-10 sm:pb-14">
+            <div class="absolute inset-0 pattern-dots opacity-25 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Organizers Collaboration Pill -->
+                <div class="flex flex-wrap items-center gap-2 mb-5">
+                    <span class="inline-flex items-center gap-1.5 bg-navy text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-300"></i>
+                        Bharata Mata College (Autonomous), Thrikkakara
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-plum/10 text-plum text-xs font-bold px-3 py-1.5 rounded-full border border-plum/15">
+                        Women's Cell × Dept. of English × Dept. of Computer Science (Aided)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Column: Title, Tagline & Price Promise -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-olive text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            Everything Up to ₹100!
+                        </div>
+
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy leading-[1.1]">
+                            Let Good Things <span class="text-plum italic">Live Again.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-navy/80 max-w-2xl leading-relaxed">
+                            Browse real-time stock of curated pre-loved &amp; brand-new <strong class="text-plum">Clothes</strong> and <strong class="text-plum">Ornaments</strong> across affordable student-friendly price tiers from <span class="font-bold text-olive-dark">₹0 to ₹100</span>.
+                        </p>
+
+                        <!-- Event Logistics Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <div class="bg-white/90 border border-plum/10 rounded-2xl p-3.5 shadow-sm flex items-start gap-3">
+                                <div class="p-2 rounded-xl bg-plum/10 text-plum shrink-0">
+                                    <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Date &amp; Time</p>
+                                    <p class="text-sm font-bold text-navy">16th Dec 2026</p>
+                                    <p class="text-xs font-semibold text-olive-dark">Starts at 9:00 A.M.</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/90 border border-plum/10 rounded-2xl p-3.5 shadow-sm flex items-start gap-3">
+                                <div class="p-2 rounded-xl bg-olive/15 text-olive-dark shrink-0">
+                                    <i data-lucide="trees" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Campus Venue</p>
+                                    <p class="text-sm font-bold text-navy">Under the Ritu Tree</p>
+                                    <p class="text-xs font-medium text-navy/70">BMC Thrikkakara</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/90 border border-plum/10 rounded-2xl p-3.5 shadow-sm flex items-start gap-3">
+                                <div class="p-2 rounded-xl bg-amber-100 text-amber-800 shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-navy/50">Inauguration By</p>
+                                    <p class="text-sm font-bold text-navy">G Priyanka IAS</p>
+                                    <p class="text-xs font-medium text-navy/70">District Collector</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Stall Snapshot Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 shadow-xl border border-plum/15 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-olive/10 rounded-bl-full -mr-6 -mt-6 pointer-events-none"></div>
+
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-olive-dark flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-olive live-dot"></span>
+                                        Live Stall Meter
+                                    </span>
+                                    <h2 class="font-serif text-2xl font-bold text-navy mt-0.5">Stock Remaining Today</h2>
+                                </div>
+                                <div class="text-right">
+                                    <span id="overall-percent-badge" class="inline-block bg-plum text-white text-xs font-bold px-3 py-1 rounded-full">
+                                        100% Left
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Big Remaining Counter -->
+                            <div class="bg-cream rounded-2xl p-4 border border-plum/10 mb-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-navy/60 uppercase tracking-wide">Total Items Available Now</p>
+                                    <div class="flex items-baseline gap-2 mt-1">
+                                        <span id="kpi-total-remaining" class="text-4xl sm:text-5xl font-extrabold text-plum">0</span>
+                                        <span class="text-sm font-semibold text-navy/60">of <span id="kpi-total-initial">0</span> items</span>
+                                    </div>
+                                </div>
+                                <div class="text-right bg-white px-3.5 py-2.5 rounded-xl border border-olive/20 shadow-sm">
+                                    <p class="text-[11px] font-bold uppercase text-navy/50">Sold So Far</p>
+                                    <p id="kpi-total-sold" class="text-2xl font-extrabold text-olive-dark">0</p>
+                                </div>
+                            </div>
+
+                            <!-- Category Mini Progress Breakdown -->
+                            <div class="space-y-3" id="hero-category-bars">
+                                <!-- Populated by JS -->
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-navy/10 flex items-center justify-between text-xs text-navy/65">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-olive-dark"></i>
+                                    Updated live from stall desk
+                                </span>
+                                <a href="#inventory-grid" class="font-bold text-plum hover:underline flex items-center gap-1">
+                                    Browse Items <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category KPI Summary Strip -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Clothes KPI Card -->
+                <div onclick="quickFilterCategory('Clothes')" class="bg-white rounded-2xl p-5 shadow-md border border-plum/10 hover:border-plum/40 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-plum/10 text-plum flex items-center justify-center group-hover:bg-plum group-hover:text-white transition">
+                                <i data-lucide="shirt" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-navy">Clothes</h3>
+                                <p class="text-xs text-navy/60">Kurtis, Tops, Shirts, Jeans &amp; More</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="kpi-clothes-rem" class="text-2xl sm:text-3xl font-extrabold text-plum">0</span>
+                            <p class="text-[11px] font-bold uppercase text-olive-dark">In Stock</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ornaments KPI Card -->
+                <div onclick="quickFilterCategory('Ornaments')" class="bg-white rounded-2xl p-5 shadow-md border border-plum/10 hover:border-plum/40 transition cursor-pointer group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+                                <i data-lucide="gem" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-navy">Ornaments</h3>
+                                <p class="text-xs text-navy/60">Jhumkas, Chains, Bangles, Rings</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="kpi-ornaments-rem" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</span>
+                            <p class="text-[11px] font-bold uppercase text-olive-dark">In Stock</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Stall Desk Toolbar (Visible only when Volunteer Mode is Active) -->
+        <section id="volunteer-toolbar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+            <div class="bg-plum text-white rounded-3xl p-5 sm:p-6 shadow-xl border-2 border-olive">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/15">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="p-2.5 rounded-2xl bg-olive text-white shrink-0">
+                            <i data-lucide="sliders" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-bold text-lg sm:text-xl">Volunteer Stall Desk Controls</h2>
+                                <span class="text-[11px] font-bold uppercase bg-olive text-white px-2.5 py-0.5 rounded-full">Active</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-white/80">
+                                Tap <strong>"-1 Sold"</strong> on any item card below as students make purchases, or add a new rate batch here.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportInventoryCSV()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4"></i> Export Stock CSV
+                        </button>
+                        <button onclick="resetDemoInventory()" class="inline-flex items-center gap-1.5 bg-rose-500/80 hover:bg-rose-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Stock
+                        </button>
+                        <button onclick="exitVolunteerMode()" class="inline-flex items-center gap-1.5 bg-white text-plum hover:bg-cream text-xs font-bold px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                            <i data-lucide="lock" class="w-4 h-4"></i> Exit Desk Mode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Add New Stock Item Form -->
+                <form id="add-item-form" onsubmit="handleAddNewItem(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                    <div>
+                        <label class="block text-xs font-semibold text-white/80 mb-1">Category</label>
+                        <select id="new-category" required class="w-full rounded-xl bg-white/10 border border-white/20 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-olive">
+                            <option value="Clothes" class="text-navy">Clothes</option>
+                            <option value="Ornaments" class="text-navy">Ornaments</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-white/80 mb-1">Item / Batch Label</label>
+                        <input type="text" id="new-name" required placeholder="e.g., Cotton Kurtis / Oxidised Jhumkas" class="w-full rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 px-3 py-2.5 text-sm focus:outline-none focus:border-olive">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-white/80 mb-1">Rate (₹10 – ₹100, multiples of ₹10)</label>
+                        <input type="number" id="new-price" min="10" max="100" step="10" value="50" required class="w-full rounded-xl bg-white/10 border border-white/20 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-olive">
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="w-24 shrink-0">
+                            <label class="block text-xs font-semibold text-white/80 mb-1">Qty</label>
+                            <input type="number" id="new-qty" min="1" max="500" value="15" required class="w-full rounded-xl bg-white/10 border border-white/20 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-olive">
+                        </div>
+                        <button type="submit" class="flex-grow bg-olive hover:bg-olive-light text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Rate-Wise Summary Matrix (At-a-Glance Price Chart) -->
+        <section id="rate-matrix" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-olive-dark">Transparent Thrift Pricing</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">Stock Count by Rate Tier (Up to ₹100)</h2>
+                    <p class="text-sm text-navy/70 mt-1">Click any rate pill or row to filter the detailed items below.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="rate-quick-pills">
+                    <!-- Populated dynamically with available rates -->
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-md border border-plum/10 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy text-white text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-bold">Price Tier</th>
+                                <th class="py-4 px-5 font-bold text-center">Clothes Remaining</th>
+                                <th class="py-4 px-5 font-bold text-center">Ornaments Remaining</th>
+                                <th class="py-4 px-5 font-bold text-right">Total Left at Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rate-matrix-body" class="divide-y divide-plum/10 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                        <tfoot class="bg-cream-dark/70 font-bold text-navy border-t-2 border-plum/15">
+                            <tr id="rate-matrix-footer">
+                                <!-- Populated by JS -->
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Interactive Inventory Explorer -->
+        <section id="inventory-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-plum">Live Rack &amp; Counter Inventory</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1">Browse Available Items &amp; Stock</h2>
+                </div>
+
+                <!-- Search & Filter Controls -->
+                <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                    <!-- Search Input -->
+                    <div class="relative min-w-[220px]">
+                        <i data-lucide="search" class="w-4 h-4 text-navy/40 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" oninput="renderApp()" placeholder="Search kurti, jhumka, bag..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-plum/15 text-sm focus:outline-none focus:border-plum shadow-sm">
+                    </div>
+
+                    <!-- Price Filter Dropdown -->
+                    <select id="price-filter" onchange="renderApp()" class="px-3.5 py-2.5 rounded-xl bg-white border border-plum/15 text-sm font-semibold text-navy focus:outline-none focus:border-plum shadow-sm cursor-pointer">
+                        <option value="ALL">All Rates (₹10 – ₹100)</option>
+                        <option value="UNDER_30">Budget Picks (₹10 – ₹30)</option>
+                        <option value="MID_50">Mid Tier (₹40 – ₹60)</option>
+                        <option value="PREMIUM_99">Special Picks (₹70 – ₹100)</option>
+                    </select>
+
+                    <!-- Stock Availability Filter -->
+                    <select id="status-filter" onchange="renderApp()" class="px-3.5 py-2.5 rounded-xl bg-white border border-plum/15 text-sm font-semibold text-navy focus:outline-none focus:border-plum shadow-sm cursor-pointer">
+                        <option value="ALL">All Stock Status</option>
+                        <option value="IN_STOCK">In Stock Only</option>
+                        <option value="LOW_STOCK">Low Stock (&lt; 5 left)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-7" id="category-tabs">
+                <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-tab px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-plum text-white shadow-sm">
+                    All Items
+                </button>
+                <button onclick="setCategoryFilter('Clothes')" data-cat="Clothes" class="cat-tab px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-navy border border-plum/15 hover:border-plum">
+                    👕 Clothes
+                </button>
+                <button onclick="setCategoryFilter('Ornaments')" data-cat="Ornaments" class="cat-tab px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-navy border border-plum/15 hover:border-plum">
+                    💍 Ornaments
+                </button>
+                <button id="clear-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-bold text-rose-600 hover:underline px-3 py-2 cursor-pointer">
+                    Clear Filters ×
+                </button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="items-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden bg-white rounded-3xl p-12 text-center border border-plum/10 shadow-sm">
+                <div class="w-16 h-16 rounded-2xl bg-cream mx-auto flex items-center justify-center text-plum mb-4">
+                    <i data-lucide="package-search" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-navy">No matching thrift items found</h3>
+                <p class="text-sm text-navy/65 mt-1 max-w-md mx-auto">Try clearing your search or switching price/category filters to view all available items at the stall.</p>
+                <button onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-plum text-white text-sm font-bold hover:bg-plum-light transition cursor-pointer">
+                    Show All Available Items
+                </button>
+            </div>
+        </section>
+
+        <!-- Sustainability & Guidelines Strip (From Poster 2) -->
+        <section class="bg-cream-dark/70 border-t border-plum/10 py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-olive/20 text-olive-dark px-3 py-1 rounded-full">
+                            About the RE-LOVE Movement
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">
+                            Quality-Checked, Clean &amp; Ready for a Second Life
+                        </h2>
+                        <p class="text-sm sm:text-base text-navy/80 leading-relaxed">
+                            Every piece at the Bharata Mata College Thrift Shop has been carefully collected, sorted, and inspected by student volunteers from the <strong>Women's Cell</strong>, <strong>Department of English</strong>, and <strong>Department of Computer Science (Aided)</strong>. Clothes are clean and neatly ironed, and ornaments are verified for good condition—promoting circular fashion and conscious campus living.
+                        </p>
+
+                        <!-- UN SDGs Badges from Poster -->
+                        <div class="pt-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-navy/60 mb-2.5">Supporting UN Sustainable Development Goals</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#E5243B]">SDG 1 • No Poverty</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#4C9F38]">SDG 3 • Good Health</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#C5192D]">SDG 4 • Quality Education</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#DD1367]">SDG 10 • Reduced Inequalities</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#FD9D24]">SDG 11 • Sustainable Cities</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#BF8B2E]">SDG 12 • Responsible Consumption</span>
+                                <span class="px-2.5 py-1.5 rounded-lg text-white text-xs font-bold bg-[#3F7E44]">SDG 13 • Climate Action</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Coordinators Contact Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 shadow-md border border-plum/15">
+                            <h3 class="font-serif text-xl font-bold text-plum">Stall &amp; Event Coordinators</h3>
+                            <p class="text-xs text-navy/65 mt-1 mb-4">Have questions about donations, sizes, or stall location under the Ritu Tree? Reach out to our student leads:</p>
+
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream border border-plum/10">
+                                    <div>
+                                        <p class="font-bold text-navy text-sm">Devika</p>
+                                        <p class="text-xs text-navy/65 font-medium">+91 97449 23190</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <a href="tel:9744923190" class="p-2.5 rounded-xl bg-plum text-white hover:bg-plum-light transition" title="Call Devika">
+                                            <i data-lucide="phone" class="w-4 h-4"></i>
+                                        </a>
+                                        <a href="https://wa.me/919744923190" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-olive text-white hover:bg-olive-dark transition" title="WhatsApp Devika">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-cream border border-plum/10">
+                                    <div>
+                                        <p class="font-bold text-navy text-sm">Abhijith</p>
+                                        <p class="text-xs text-navy/65 font-medium">+91 91885 71988</p>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <a href="tel:9188571988" class="p-2.5 rounded-xl bg-plum text-white hover:bg-plum-light transition" title="Call Abhijith">
+                                            <i data-lucide="phone" class="w-4 h-4"></i>
+                                        </a>
+                                        <a href="https://wa.me/919188571988" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-olive text-white hover:bg-olive-dark transition" title="WhatsApp Abhijith">
+                                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white/85 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-white text-sm">RE-LOVE Thrift Shop • Bharata Mata College (Autonomous), Thrikkakara</p>
+                <p class="text-white/65 mt-1">Women's Cell • Department of English • Department of Computer Science (Aided)</p>
+            </div>
+            <div class="text-center sm:text-right text-white/65">
+                <p>An Initiative by the District Collector, Ernakulam &amp; KSWDC</p>
+                <p class="text-olive-light font-semibold mt-0.5">"Let Good Things Live Again"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Volunteer PIN Verification Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-plum/15">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-plum/10 text-plum flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-navy text-lg">Volunteer Desk Access</h3>
+                        <p class="text-xs text-navy/60">Update live sales &amp; remaining stock</p>
+                    </div>
+                </div>
+                <button onclick="closePinModal()" class="p-1.5 rounded-lg text-navy/50 hover:bg-cream hover:text-navy cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyVolunteerPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Enter Stall Desk PIN</label>
+                    <input type="password" id="pin-input" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] font-extrabold text-xl py-3 rounded-xl border border-plum/20 bg-cream focus:outline-none focus:border-plum">
+                    <p class="text-[11px] text-olive-dark font-semibold mt-1.5 flex items-center gap-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i> Demo Volunteer PIN: <span class="underline">1234</span>
+                    </p>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="instantDemoUnlock()" class="flex-1 py-2.5 px-3 rounded-xl border border-olive text-olive-dark font-bold text-xs hover:bg-olive-50 transition cursor-pointer">
+                        Quick Demo Unlock
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-plum text-white font-bold text-sm hover:bg-plum-light transition shadow cursor-pointer">
+                        Unlock Desk
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INITIAL DATASET & STATE MANAGEMENT
+        // ==========================================
+        const STORAGE_KEY = 'relove_bmc_thrift_inventory_v1';
+
+        const DEFAULT_INVENTORY = [
+            // CLOTHES (Rates: ₹30, ₹50, ₹80, ₹90)
+            {
+                id: 'cl-1',
+                category: 'Clothes',
+                name: 'Printed Casual Tops & Tees',
+                description: 'Clean, neatly ironed everyday cotton & jersey tops in assorted sizes (S–XL).',
+                price: 30,
+                initial: 35,
+                sold: 11,
+                condition: 'Gently Used • Ironed'
+            },
+            {
+                id: 'cl-2',
+                category: 'Clothes',
+                name: 'Cotton & Rayon Kurtis',
+                description: 'Vibrant college-wear straight & A-line kurtis in great condition.',
+                price: 50,
+                initial: 45,
+                sold: 16,
+                condition: 'Like New • Ironed'
+            },
+            {
+                id: 'cl-3',
+                category: 'Clothes',
+                name: 'Formal & Casual Shirts',
+                description: 'Checked, striped, and solid full/half-sleeve shirts for campus & interviews.',
+                price: 50,
+                initial: 30,
+                sold: 9,
+                condition: 'Clean & Pressed'
+            },
+            {
+                id: 'cl-4',
+                category: 'Clothes',
+                name: 'Denim Jeans & Trousers',
+                description: 'Durable high-waist jeans, chinos, and palazzos ready for reuse.',
+                price: 80,
+                initial: 25,
+                sold: 12,
+                condition: 'Quality Checked'
+            },
+            {
+                id: 'cl-5',
+                category: 'Clothes',
+                name: 'Ethnic Sets, Dresses & Jackets',
+                description: 'Premium festive kurtas, western dresses, and denim/winter shrugs.',
+                price: 90,
+                initial: 20,
+                sold: 17,
+                condition: 'Star Rack Pick'
+            },
+
+            // ORNAMENTS (Rates: ₹10, ₹20, ₹30, ₹50)
+            {
+                id: 'or-1',
+                category: 'Ornaments',
+                name: 'Finger Rings & Stud Earrings',
+                description: 'Minimalist daily-wear studs, stone rings, and quirky enamel pins.',
+                price: 10,
+                initial: 50,
+                sold: 22,
+                condition: 'Sanitized & Ready'
+            },
+            {
+                id: 'or-2',
+                category: 'Ornaments',
+                name: 'Oxidised Jhumkas & Hoops',
+                description: 'Silver-toned & antique jhumkas, chandbalis, and statement hoops.',
+                price: 20,
+                initial: 60,
+                sold: 28,
+                condition: 'Mint Condition'
+            },
+            {
+                id: 'or-3',
+                category: 'Ornaments',
+                name: 'Bangles, Bracelets & Anklets',
+                description: 'Glass bangle sets, charm bracelets, and traditional kolusu pairs.',
+                price: 30,
+                initial: 40,
+                sold: 14,
+                condition: 'Good Condition'
+            },
+            {
+                id: 'or-4',
+                category: 'Ornaments',
+                name: 'Layered Neckpieces & Chokers',
+                description: 'Boho chokers, pearl strands, and pendant chains for ethnic & western outfits.',
+                price: 50,
+                initial: 25,
+                sold: 22,
+                condition: 'Limited Batch'
+            }
+        ];
+
+        let inventory = [];
+        let activeCategory = 'ALL';
+        let selectedRateFilter = null; // Optional exact rate filter from Rate Matrix
+        let isVolunteerMode = false;
+
+        // Load from localStorage or initialize default
+        function loadInventory() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        inventory = parsed.filter(item => item.category !== 'Accessories');
+                        inventory.forEach(item => {
+                            const rate = Number(item.price);
+                            if (Number.isFinite(rate)) {
+                                item.price = Math.min(100, Math.max(10, Math.round(rate / 10) * 10));
+                            }
+                        });
+                        saveInventory();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not read localStorage, using default inventory.', e);
+            }
+            inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
+            saveInventory();
+        }
+
+        function saveInventory() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(inventory));
+            } catch (e) {
+                console.warn('Could not save to localStorage.', e);
+            }
+        }
+
+        // ==========================================
+        // 2. TOAST NOTIFICATION HELPER
+        // ==========================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-navy' : 'bg-plum';
+            toast.className = `${bgClass} text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ==========================================
+        // 3. KPI & RATE MATRIX CALCULATIONS
+        // ==========================================
+        function renderKPIs() {
+            let totalInitial = 0;
+            let totalSold = 0;
+            const catStats = {
+                Clothes: { initial: 0, sold: 0, rem: 0 },
+                Ornaments: { initial: 0, sold: 0, rem: 0 },
+            };
+
+            inventory.forEach(item => {
+                const rem = Math.max(0, item.initial - item.sold);
+                totalInitial += item.initial;
+                totalSold += item.sold;
+
+                if (catStats[item.category]) {
+                    catStats[item.category].initial += item.initial;
+                    catStats[item.category].sold += item.sold;
+                    catStats[item.category].rem += rem;
+                }
+            });
+
+            const totalRem = Math.max(0, totalInitial - totalSold);
+            const pctLeft = totalInitial > 0 ? Math.round((totalRem / totalInitial) * 100) : 0;
+
+            document.getElementById('kpi-total-remaining').textContent = totalRem;
+            document.getElementById('kpi-total-initial').textContent = totalInitial;
+            document.getElementById('kpi-total-sold').textContent = totalSold;
+            document.getElementById('overall-percent-badge').textContent = `${pctLeft}% Left`;
+
+            document.getElementById('kpi-clothes-rem').textContent = catStats.Clothes.rem;
+            document.getElementById('kpi-ornaments-rem').textContent = catStats.Ornaments.rem;
+
+            // Hero Category Bars
+            const barsContainer = document.getElementById('hero-category-bars');
+            const barConfigs = [
+                { key: 'Clothes', label: 'Clothes', color: 'bg-plum' },
+                { key: 'Ornaments', label: 'Ornaments', color: 'bg-amber-500' }
+            ];
+
+            barsContainer.innerHTML = barConfigs.map(cfg => {
+                const st = catStats[cfg.key];
+                const pct = st.initial > 0 ? Math.round((st.rem / st.initial) * 100) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-navy">${cfg.label}</span>
+                            <span class="text-navy/75">${st.rem} left <span class="text-navy/45 font-normal">/ ${st.initial}</span></span>
+                        </div>
+                        <div class="w-full h-2.5 bg-cream-dark rounded-full overflow-hidden">
+                            <div class="${cfg.color} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderRateMatrix() {
+            // Collect all distinct rates sorted ascending
+            const rates = Array.from({ length: 10 }, (_, index) => (index + 1) * 10);
+
+            // Quick rate filter pills
+            const pillsContainer = document.getElementById('rate-quick-pills');
+            pillsContainer.innerHTML = rates.map(rate => {
+                const isSelected = selectedRateFilter === rate;
+                return `
+                    <button onclick="toggleExactRateFilter(${rate})" class="px-3 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer ${
+                        isSelected
+                            ? 'bg-plum text-white shadow-sm'
+                            : 'bg-white text-plum border border-plum/20 hover:bg-plum/10'
+                    }">
+                        ₹${rate}
+                    </button>
+                `;
+            }).join('') + (selectedRateFilter !== null
+                ? `<button onclick="toggleExactRateFilter(null)" class="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 hover:bg-rose-200 cursor-pointer">All Rates ×</button>`
+                : '');
+
+            // Matrix Rows
+            const tbody = document.getElementById('rate-matrix-body');
+            let sumClothes = 0, sumOrnaments = 0;
+
+            tbody.innerHTML = rates.map(rate => {
+                const atRate = inventory.filter(i => Number(i.price) === rate);
+                const cRem = atRate.filter(i => i.category === 'Clothes').reduce((acc, i) => acc + Math.max(0, i.initial - i.sold), 0);
+                const oRem = atRate.filter(i => i.category === 'Ornaments').reduce((acc, i) => acc + Math.max(0, i.initial - i.sold), 0);
+                const rowTotal = cRem + oRem;
+
+                sumClothes += cRem;
+                sumOrnaments += oRem;
+                const isHighlighted = selectedRateFilter === rate;
+
+                return `
+                    <tr onclick="toggleExactRateFilter(${rate})" class="hover:bg-olive-50/60 transition cursor-pointer ${isHighlighted ? 'bg-plum-50' : ''}">
+                        <td class="py-3.5 px-5">
+                            <span class="inline-flex items-center justify-center font-extrabold text-sm px-3 py-1 rounded-xl ${
+                                rate <= 20 ? 'bg-olive/15 text-olive-dark' : rate <= 50 ? 'bg-plum/10 text-plum' : 'bg-amber-100 text-amber-900'
+                            }">
+                                ₹${rate}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-5 text-center font-bold ${cRem > 0 ? 'text-navy' : 'text-navy/30'}">
+                            ${cRem > 0 ? `${cRem} pcs` : '—'}
+                        </td>
+                        <td class="py-3.5 px-5 text-center font-bold ${oRem > 0 ? 'text-navy' : 'text-navy/30'}">
+                            ${oRem > 0 ? `${oRem} pcs` : '—'}
+                        </td>
+                        <td class="py-3.5 px-5 text-right">
+                            ${rowTotal > 0
+                                ? `<span class="inline-block font-extrabold text-plum bg-plum/5 px-3 py-1 rounded-lg">${rowTotal} left</span>`
+                                : atRate.length > 0
+                                    ? `<span class="inline-block font-bold text-xs uppercase text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Sold Out</span>`
+                                    : `<span class="inline-block font-bold text-xs uppercase text-navy/40 bg-cream px-2.5 py-1 rounded-lg">No Stock Yet</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const grandTotal = sumClothes + sumOrnaments;
+            document.getElementById('rate-matrix-footer').innerHTML = `
+                <td class="py-3.5 px-5 text-xs uppercase tracking-wider text-navy/70">Total Remaining</td>
+                <td class="py-3.5 px-5 text-center text-plum">${sumClothes} pcs</td>
+                <td class="py-3.5 px-5 text-center text-amber-800">${sumOrnaments} pcs</td>
+                <td class="py-3.5 px-5 text-right text-base text-plum">${grandTotal} items</td>
+            `;
+        }
+
+        // ==========================================
+        // 4. INVENTORY CARDS GRID & FILTERING
+        // ==========================================
+        function setCategoryFilter(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-tab px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-plum text-white shadow-sm';
+                } else {
+                    btn.className = 'cat-tab px-4 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-white text-navy border border-plum/15 hover:border-plum';
+                }
+            });
+            renderInventoryGrid();
+        }
+
+        function quickFilterCategory(cat) {
+            setCategoryFilter(cat);
+            document.getElementById('inventory-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleExactRateFilter(rate) {
+            selectedRateFilter = (selectedRateFilter === rate) ? null : rate;
+            renderApp();
+            if (selectedRateFilter !== null) {
+                document.getElementById('inventory-grid').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetAllFilters() {
+            activeCategory = 'ALL';
+            selectedRateFilter = null;
+            document.getElementById('search-input').value = '';
+            document.getElementById('price-filter').value = 'ALL';
+            document.getElementById('status-filter').value = 'ALL';
+            setCategoryFilter('ALL');
+            renderApp();
+        }
+
+        function renderInventoryGrid() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const priceRange = document.getElementById('price-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+
+            const hasActiveFilters = activeCategory !== 'ALL' || selectedRateFilter !== null || searchQuery !== '' || priceRange !== 'ALL' || statusFilter !== 'ALL';
+            document.getElementById('clear-filters-btn').classList.toggle('hidden', !hasActiveFilters);
+
+            const filtered = inventory.filter(item => {
+                const rem = Math.max(0, item.initial - item.sold);
+
+                if (activeCategory !== 'ALL' && item.category !== activeCategory) return false;
+                if (selectedRateFilter !== null && Number(item.price) !== selectedRateFilter) return false;
+
+                if (searchQuery) {
+                    const hay = `${item.name} ${item.category} ${item.description} ${item.price}`.toLowerCase();
+                    if (!hay.includes(searchQuery)) return false;
+                }
+
+                if (priceRange === 'UNDER_30' && item.price > 30) return false;
+                if (priceRange === 'MID_50' && (item.price <= 30 || item.price > 60)) return false;
+                if (priceRange === 'PREMIUM_99' && item.price <= 60) return false;
+
+                if (statusFilter === 'IN_STOCK' && rem === 0) return false;
+                if (statusFilter === 'LOW_STOCK' && (rem === 0 || rem >= 5)) return false;
+
+                return true;
+            });
+
+            const container = document.getElementById('items-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            container.innerHTML = filtered.map(item => {
+                const rem = Math.max(0, item.initial - item.sold);
+                const pct = item.initial > 0 ? Math.round((rem / item.initial) * 100) : 0;
+                const isSoldOut = rem === 0;
+                const isLowStock = rem > 0 && rem < 5;
+
+                // Category badge styling
+                let catBadge = '';
+                if (item.category === 'Clothes') {
+                    catBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-plum/10 text-plum">👕 Clothes</span>`;
+                } else if (item.category === 'Ornaments') {
+                    catBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">💍 Ornaments</span>`;
+                }
+
+                // Status badge & progress color
+                let statusBadge = '';
+                let barColor = 'bg-olive';
+                if (isSoldOut) {
+                    statusBadge = `<span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700">Sold Out</span>`;
+                    barColor = 'bg-rose-400';
+                } else if (isLowStock) {
+                    statusBadge = `<span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800">Only ${rem} Left!</span>`;
+                    barColor = 'bg-amber-500';
+                } else {
+                    statusBadge = `<span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-olive-100 text-olive-dark">Available</span>`;
+                }
+
+                // Volunteer controls vs Visitor view
+                const actionFooter = isVolunteerMode
+                    ? `
+                        <div class="mt-4 pt-3.5 border-t border-plum/15 flex items-center justify-between gap-2">
+                            <button onclick="updateStock('${item.id}', -1)" ${isSoldOut ? 'disabled' : ''} class="flex-1 py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1 transition cursor-pointer ${
+                                isSoldOut
+                                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                    : 'bg-plum text-white hover:bg-plum-light shadow-sm'
+                            }">
+                                <i data-lucide="minus-circle" class="w-4 h-4"></i> -1 Sold
+                            </button>
+                            <button onclick="updateStock('${item.id}', 1)" class="py-2 px-3 rounded-xl font-bold text-xs bg-olive/15 text-olive-dark hover:bg-olive hover:text-white transition flex items-center justify-center gap-1 cursor-pointer" title="Undo sale or add +1 stock">
+                                <i data-lucide="plus" class="w-4 h-4"></i> +1
+                            </button>
+                            <button onclick="deleteBatch('${item.id}')" class="p-2 rounded-xl text-rose-600 hover:bg-rose-50 transition cursor-pointer" title="Remove batch">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `
+                    : `
+                        <div class="mt-4 pt-3 border-t border-navy/5 flex items-center justify-between text-xs text-navy/60">
+                            <span>${item.condition || 'Quality Checked'}</span>
+                        </div>
+                    `;
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm hover:shadow-md border transition flex flex-col justify-between ${
+                        isSoldOut ? 'border-gray-200 opacity-80' : 'border-plum/10'
+                    }">
+                        <div>
+                            <!-- Top Row: Category + Price Tag -->
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${catBadge}
+                                    ${statusBadge}
+                                </div>
+                                <div class="bg-navy text-white px-3.5 py-1.5 rounded-2xl text-right shrink-0 shadow-sm">
+                                    <span class="text-[10px] uppercase tracking-wider text-olive-light block font-bold leading-none">Rate</span>
+                                    <span class="text-lg font-extrabold leading-tight">₹${item.price}</span>
+                                </div>
+                            </div>
+
+                            <!-- Item Title & Description -->
+                            <h3 class="font-bold text-lg text-navy leading-snug">${item.name}</h3>
+                            <p class="text-xs text-navy/65 mt-1 leading-relaxed">${item.description}</p>
+                        </div>
+
+                        <!-- Stock Metrics & Progress Bar -->
+                        <div class="mt-5">
+                            <div class="bg-cream rounded-2xl p-3 border border-plum/5 flex items-center justify-between mb-2.5">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-navy/50 block">Remaining Stock</span>
+                                    <span class="text-2xl font-extrabold ${isSoldOut ? 'text-rose-600' : 'text-plum'}">${rem}</span>
+                                    <span class="text-xs font-semibold text-navy/60">pieces left</span>
+                                </div>
+                                <div class="text-right text-xs space-y-0.5">
+                                    <p class="text-navy/60">Initial: <strong class="text-navy">${item.initial}</strong></p>
+                                    <p class="text-navy/60">Sold: <strong class="text-olive-dark">${item.sold}</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden">
+                                <div class="${barColor} h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+
+                            ${actionFooter}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderApp() {
+            renderKPIs();
+            renderRateMatrix();
+            renderInventoryGrid();
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. VOLUNTEER STALL DESK OPERATIONS
+        // ==========================================
+        function toggleVolunteerModal() {
+            if (isVolunteerMode) {
+                exitVolunteerMode();
+                return;
+            }
+            const modal = document.getElementById('pin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const input = document.getElementById('pin-input');
+            input.value = '';
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closePinModal() {
+            const modal = document.getElementById('pin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyVolunteerPin(e) {
+            e.preventDefault();
+            const val = document.getElementById('pin-input').value.trim();
+            if (val === '1234' || val === '2026') {
+                activateVolunteerMode();
+            } else {
+                showToast('Incorrect PIN. Use 1234 for Volunteer Desk access.', 'error');
+            }
+        }
+
+        function instantDemoUnlock() {
+            activateVolunteerMode();
+        }
+
+        function activateVolunteerMode() {
+            isVolunteerMode = true;
+            closePinModal();
+            document.getElementById('volunteer-toolbar').classList.remove('hidden');
+            const btn = document.getElementById('volunteer-mode-btn');
+            btn.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-olive text-white cursor-pointer';
+            document.getElementById('volunteer-btn-label').textContent = 'Desk Mode: ON';
+            showToast('Volunteer Stall Desk Mode activated!');
+            renderApp();
+        }
+
+        function exitVolunteerMode() {
+            isVolunteerMode = false;
+            document.getElementById('volunteer-toolbar').classList.add('hidden');
+            const btn = document.getElementById('volunteer-mode-btn');
+            btn.className = 'inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm border border-plum/20 bg-white text-plum hover:bg-plum hover:text-white cursor-pointer';
+            document.getElementById('volunteer-btn-label').textContent = 'Volunteer Desk Mode';
+            showToast('Exited Volunteer Desk Mode', 'info');
+            renderApp();
+        }
+
+        function updateStock(id, delta) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+
+            if (delta === -1) {
+                // Record 1 item sold
+                if (item.sold < item.initial) {
+                    item.sold += 1;
+                    saveInventory();
+                    renderApp();
+                    showToast(`Sold 1 × ${item.name} (₹${item.price})`);
+                }
+            } else if (delta === 1) {
+                // Undo sale if sold > 0, else increase initial restock
+                if (item.sold > 0) {
+                    item.sold -= 1;
+                    showToast(`Restored +1 stock to ${item.name}`, 'info');
+                } else {
+                    item.initial += 1;
+                    showToast(`Added +1 new stock to ${item.name}`, 'info');
+                }
+                saveInventory();
+                renderApp();
+            }
+        }
+
+        function handleAddNewItem(e) {
+            e.preventDefault();
+            const category = document.getElementById('new-category').value;
+            const name = document.getElementById('new-name').value.trim();
+            const price = Number(document.getElementById('new-price').value);
+            const qty = Math.max(1, parseInt(document.getElementById('new-qty').value, 10) || 10);
+
+            if (!name) return;
+            if (!Number.isInteger(price) || price < 10 || price > 100 || price % 10 !== 0) {
+                showToast('Rate must be a multiple of ₹10 between ₹10 and ₹100.', 'error');
+                return;
+            }
+
+            inventory.unshift({
+                id: 'custom-' + Date.now(),
+                category,
+                name,
+                description: 'Freshly added batch at the RE-LOVE stall counter.',
+                price,
+                initial: qty,
+                sold: 0,
+                condition: 'Newly Added Batch'
+            });
+
+            saveInventory();
+            document.getElementById('new-name').value = '';
+            renderApp();
+            showToast(`Added ${qty} × ${name} at ₹${price}!`);
+        }
+
+        function deleteBatch(id) {
+            const item = inventory.find(i => i.id === id);
+            if (!item) return;
+            inventory = inventory.filter(i => i.id !== id);
+            saveInventory();
+            renderApp();
+            showToast(`Removed "${item.name}" from inventory`, 'info');
+        }
+
+        function resetDemoInventory() {
+            inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
+            saveInventory();
+            renderApp();
+            showToast('Inventory reset to initial stall counts!', 'info');
+        }
+
+        function exportInventoryCSV() {
+            const headers = ['ID', 'Category', 'Item Name', 'Rate (INR)', 'Initial Stock', 'Sold', 'Remaining Stock'];
+            const rows = inventory.map(i => [
+                i.id,
+                i.category,
+                `"${i.name.replace(/"/g, '""')}"`,
+                i.price,
+                i.initial,
+                i.sold,
+                Math.max(0, i.initial - i.sold)
+            ]);
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'RELOVE_BMC_Thrift_Stock_Report.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Downloaded live stock report (CSV)!');
+        }
+
+        // Initialize on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadInventory();
+            renderApp();
+        });
+    </script>
+</body>
+</html> 
