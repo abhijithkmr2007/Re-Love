@@ -589,16 +589,10 @@
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Enter Stall Desk PIN</label>
                     <input type="password" id="pin-input" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] font-extrabold text-xl py-3 rounded-xl border border-plum/20 bg-cream focus:outline-none focus:border-plum">
-                    <p class="text-[11px] text-olive-dark font-semibold mt-1.5 flex items-center gap-1">
-                        <i data-lucide="info" class="w-3.5 h-3.5"></i> Demo Volunteer PIN: <span class="underline">1234</span>
-                    </p>
                 </div>
 
                 <div class="flex gap-2">
-                    <button type="button" onclick="instantDemoUnlock()" class="flex-1 py-2.5 px-3 rounded-xl border border-olive text-olive-dark font-bold text-xs hover:bg-olive-50 transition cursor-pointer">
-                        Quick Demo Unlock
-                    </button>
-                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-plum text-white font-bold text-sm hover:bg-plum-light transition shadow cursor-pointer">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-plum text-white font-bold text-sm hover:bg-plum-light transition shadow cursor-pointer">
                         Unlock Desk
                     </button>
                 </div>
@@ -1107,15 +1101,11 @@
         function verifyVolunteerPin(e) {
             e.preventDefault();
             const val = document.getElementById('pin-input').value.trim();
-            if (val === '1234' || val === '2026') {
+            if (val === '2514') {
                 activateVolunteerMode();
             } else {
-                showToast('Incorrect PIN. Use 1234 for Volunteer Desk access.', 'error');
+                showToast('Incorrect PIN. Enter the Volunteer Desk PIN.', 'error');
             }
-        }
-
-        function instantDemoUnlock() {
-            activateVolunteerMode();
         }
 
         function activateVolunteerMode() {
