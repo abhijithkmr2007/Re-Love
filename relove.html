@@ -604,6 +604,7 @@
         // 1. INITIAL DATASET & STATE MANAGEMENT
         // ==========================================
         const STORAGE_KEY = 'relove_bmc_thrift_inventory_v1';
+        const STOCK_RESET_KEY = 'relove_bmc_stock_reset_v1';
 
         const DEFAULT_INVENTORY = [
             // CLOTHES (Rates: ₹30, ₹50, ₹80, ₹90)
@@ -613,8 +614,8 @@
                 name: 'Printed Casual Tops & Tees',
                 description: 'Clean, neatly ironed everyday cotton & jersey tops in assorted sizes (S–XL).',
                 price: 30,
-                initial: 35,
-                sold: 11,
+                initial: 0,
+                sold: 0,
                 condition: 'Gently Used • Ironed'
             },
             {
@@ -623,8 +624,8 @@
                 name: 'Cotton & Rayon Kurtis',
                 description: 'Vibrant college-wear straight & A-line kurtis in great condition.',
                 price: 50,
-                initial: 45,
-                sold: 16,
+                initial: 0,
+                sold: 0,
                 condition: 'Like New • Ironed'
             },
             {
@@ -633,8 +634,8 @@
                 name: 'Formal & Casual Shirts',
                 description: 'Checked, striped, and solid full/half-sleeve shirts for campus & interviews.',
                 price: 50,
-                initial: 30,
-                sold: 9,
+                initial: 0,
+                sold: 0,
                 condition: 'Clean & Pressed'
             },
             {
@@ -643,8 +644,8 @@
                 name: 'Denim Jeans & Trousers',
                 description: 'Durable high-waist jeans, chinos, and palazzos ready for reuse.',
                 price: 80,
-                initial: 25,
-                sold: 12,
+                initial: 0,
+                sold: 0,
                 condition: 'Quality Checked'
             },
             {
@@ -653,8 +654,8 @@
                 name: 'Ethnic Sets, Dresses & Jackets',
                 description: 'Premium festive kurtas, western dresses, and denim/winter shrugs.',
                 price: 90,
-                initial: 20,
-                sold: 17,
+                initial: 0,
+                sold: 0,
                 condition: 'Star Rack Pick'
             },
 
@@ -665,8 +666,8 @@
                 name: 'Finger Rings & Stud Earrings',
                 description: 'Minimalist daily-wear studs, stone rings, and quirky enamel pins.',
                 price: 10,
-                initial: 50,
-                sold: 22,
+                initial: 0,
+                sold: 0,
                 condition: 'Sanitized & Ready'
             },
             {
@@ -675,8 +676,8 @@
                 name: 'Oxidised Jhumkas & Hoops',
                 description: 'Silver-toned & antique jhumkas, chandbalis, and statement hoops.',
                 price: 20,
-                initial: 60,
-                sold: 28,
+                initial: 0,
+                sold: 0,
                 condition: 'Mint Condition'
             },
             {
@@ -685,8 +686,8 @@
                 name: 'Bangles, Bracelets & Anklets',
                 description: 'Glass bangle sets, charm bracelets, and traditional kolusu pairs.',
                 price: 30,
-                initial: 40,
-                sold: 14,
+                initial: 0,
+                sold: 0,
                 condition: 'Good Condition'
             },
             {
@@ -695,8 +696,8 @@
                 name: 'Layered Neckpieces & Chokers',
                 description: 'Boho chokers, pearl strands, and pendant chains for ethnic & western outfits.',
                 price: 50,
-                initial: 25,
-                sold: 22,
+                initial: 0,
+                sold: 0,
                 condition: 'Limited Batch'
             }
         ];
@@ -708,6 +709,12 @@
 
         // Load from localStorage or initialize default
         function loadInventory() {
+            if (localStorage.getItem(STOCK_RESET_KEY) !== '2026-12-16-zero-stock') {
+                inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
+                saveInventory();
+                localStorage.setItem(STOCK_RESET_KEY, '2026-12-16-zero-stock');
+                return;
+            }
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
